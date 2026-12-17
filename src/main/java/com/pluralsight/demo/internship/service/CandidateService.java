@@ -1,4 +1,6 @@
 package com.pluralsight.demo.internship.service;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
@@ -17,6 +19,12 @@ public class CandidateService {
 
     public List<Candidate> getAllCandidates() {
         return candidateRepository.findAll();
+    }
+    public List<Candidate> getCandidatesByFieldOfStudy(String fieldOfStudy) {
+        return candidateRepository.findAll()
+                .stream()
+                .filter(candidate -> fieldOfStudy.equalsIgnoreCase(candidate.getFieldOfStudy()))
+                .collect(Collectors.toList());
     }
 
     public Candidate getCandidateById(Long id) {
