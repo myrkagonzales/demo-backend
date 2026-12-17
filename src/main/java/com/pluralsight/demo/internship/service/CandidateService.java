@@ -26,6 +26,11 @@ public class CandidateService {
                 .filter(candidate -> fieldOfStudy.equalsIgnoreCase(candidate.getFieldOfStudy()))
                 .collect(Collectors.toList());
     }
+    public List<Candidate> searchByName(String name) {
+        return candidateRepository.findAll().stream()
+                .filter(candidate -> candidate.getName().toLowerCase().contains(name.toLowerCase()))
+                .collect(Collectors.toList());
+    }
 
     public Candidate getCandidateById(Long id) {
         // Same flaw as InternshipService for consistency
